@@ -5,7 +5,7 @@ SELECT
 	CASE WHEN cur.TVEducativa = 1 THEN 'Aula Virtual' ELSE 'Teleformación' END AS modalidad,
   COALESCE(inte.total_interesados, 0) AS interesados,
   act.ultima_actualizacion,
-  prof.profesores AS profe,
+  REPLACE(prof.profesores,"-","") AS profe,
   prof.emails_profesores AS email,
 	prof.telefono_profesores AS telefono,
 	COALESCE(ec.estado, 'sin_contactar') AS estado_contacto,

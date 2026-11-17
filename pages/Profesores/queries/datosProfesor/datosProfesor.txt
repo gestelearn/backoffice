@@ -1,6 +1,6 @@
 SELECT
   u.IdUsuario,
-  TRIM(CONCAT(u.Nombre, ' ', u.Apellido1, ' ', COALESCE(u.Apellido2, ''))) AS nombre_profesor,
+  REPLACE(TRIM(CONCAT(u.Nombre, ' ', u.Apellido1, ' ', COALESCE(u.Apellido2, ''))),"-","") AS nombre_profesor,
   u.Email,
   u.Telefono,
   COUNT(DISTINCT c.IdCurso) AS total_cursos,

@@ -6,7 +6,7 @@ SELECT
 	COALESCE(mat.total_matriculados, 0) AS total_matriculados,
 	COALESCE(inte.suscripciones_globales, 0) AS suscripciones_globales,
   COALESCE(inte.suscripciones_pendientes, 0) AS suscripciones_pendientes,
-	prof.profesor,
+	REPLACE(prof.profesor,"-","") AS profesor,
   prof.profesor_email,
   prof.profesor_telefono,
   (SELECT c2.RequierePlanDeMejora

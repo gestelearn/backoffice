@@ -1,5 +1,5 @@
 SELECT u.IdUsuario,
-       TRIM(CONCAT(u.Nombre, ' ', u.Apellido1, ' ', COALESCE(u.Apellido2, ''))) AS nombre_profesor
+       REPLACE(TRIM(CONCAT(u.Nombre, ' ', u.Apellido1, ' ', COALESCE(u.Apellido2, ''))), "-","") AS nombre_profesor
 FROM cogiti001.usuarios u
 WHERE u.IdUsuario IN (
        SELECT DISTINCT pc.IdUsuario

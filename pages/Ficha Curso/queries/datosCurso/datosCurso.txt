@@ -24,7 +24,7 @@ SELECT
   SUM(CASE WHEN c.Activo = 1 THEN 1 ELSE 0 END) AS convocatorias_impartidas,
   SUM(CASE WHEN c.Activo = 0 THEN 1 ELSE 0 END) AS convocatorias_canceladas,
   ROUND(100 * SUM(CASE WHEN c.Activo = 1 THEN 1 ELSE 0 END) / NULLIF(COUNT(c.IdConvocatoria), 0), 1) AS ratio_apertura,
-  (SELECT CONCAT(u.Nombre, ' ', u.Apellido1, ' ', COALESCE(u.Apellido2, ''))
+  (SELECT REPLACE(CONCAT(u.Nombre, ' ', u.Apellido1, ' ', COALESCE(u.Apellido2, '')),"-","")
      FROM cogiti001.convocatorias c2
      JOIN cogiti001.profesoresconvocatoria pc ON pc.IdConvocatoria = c2.IdConvocatoria
      JOIN cogiti001.usuarios u ON u.IdUsuario = pc.IdUsuario

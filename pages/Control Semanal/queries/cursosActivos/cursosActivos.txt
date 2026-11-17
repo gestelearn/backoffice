@@ -5,7 +5,7 @@ SELECT c.IdConvocatoria, cur.nombre AS Curso, c.FechaInicioCurso, c.FechaFinCurs
        MAX(CASE WHEN o.semana = FLOOR(DATEDIFF(DATE(NOW() - INTERVAL 10 HOUR), c.FechaInicioCurso) / 7) + 1
                 THEN o.cumplido END) AS cumplido_esta_semana,
        acc.horas_sin_acceder_max,
-       prof.profesores,
+       REPLACE(prof.profesores,"-","") AS profesores,
 			 prof.emails_profesores
 FROM cogiti001.convocatorias c
 JOIN cogiti001.cursos cur
