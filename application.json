@@ -54,6 +54,10 @@
     {
       "id": "Ociosos",
       "isDefault": false
+    },
+    {
+      "id": "Programación",
+      "isDefault": false
     }
   ],
   "unpublishedAppLayout": {

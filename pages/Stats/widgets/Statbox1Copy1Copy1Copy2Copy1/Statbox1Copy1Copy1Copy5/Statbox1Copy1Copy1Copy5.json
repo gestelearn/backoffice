@@ -38,7 +38,7 @@
       "mobileTopRow": 0,
       "needsErrorInfo": false,
       "parentColumnSpace": 1,
-      "parentId": "109sgy3s1a",
+      "parentId": "ss8klcaehl",
       "parentRowSpace": 1,
       "renderMode": "CANVAS",
       "responsiveBehavior": "fill",
@@ -46,8 +46,8 @@
       "topRow": 0,
       "type": "CANVAS_WIDGET",
       "version": 1,
-      "widgetId": "6rcvfstx16",
-      "widgetName": "Canvas1Copy1Copy1Copy3Copy"
+      "widgetId": "l5tmzgeyl7",
+      "widgetName": "Canvas1Copy1Copy1Copy5"
     }
   ],
   "dynamicBindingPathList": [
@@ -65,7 +65,7 @@
   "isLoading": false,
   "isVisible": true,
   "key": "eqitz7mv7a",
-  "leftColumn": 43,
+  "leftColumn": 28,
   "maxDynamicHeight": 9000,
   "minDynamicHeight": 10,
   "mobileBottomRow": 42,
@@ -76,15 +76,15 @@
   "originalBottomRow": 13,
   "originalTopRow": 0,
   "parentColumnSpace": 30.140625,
-  "parentId": "hwo17kbkaz",
+  "parentId": "wzqpeh3omd",
   "parentRowSpace": 10,
   "positioning": "fixed",
   "renderMode": "CANVAS",
   "responsiveBehavior": "fill",
-  "rightColumn": 61,
+  "rightColumn": 60,
   "shouldScrollContents": true,
   "topRow": 0,
   "type": "STATBOX_WIDGET",
-  "widgetId": "109sgy3s1a",
-  "widgetName": "Statbox1Copy1Copy1Copy3Copy"
+  "widgetId": "ss8klcaehl",
+  "widgetName": "Statbox1Copy1Copy1Copy5"
 }

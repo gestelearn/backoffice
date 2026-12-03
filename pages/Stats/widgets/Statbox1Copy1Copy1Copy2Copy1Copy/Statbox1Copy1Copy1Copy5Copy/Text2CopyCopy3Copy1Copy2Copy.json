@@ -36,18 +36,18 @@
   "originalBottomRow": 11,
   "originalTopRow": 6,
   "overflow": "NONE",
-  "parentId": "6rcvfstx16",
+  "parentId": "yaxl9blcf2",
   "renderMode": "CANVAS",
   "responsiveBehavior": "fill",
   "rightColumn": 55,
   "shouldTruncate": false,
-  "text": "{{\n  (statsMensual.data ?? []).find(r => \n    Number(r.ejercicio) === new Date().getFullYear() - 1 && \n    Number(r.mes) === Number(SelectMes.selectedOptionValue)\n  )?.matriculas_tripartita ?? 0\n}}",
+  "text": "{{\n  (statsMensual.data ?? []).find(r => \n    Number(r.ejercicio) === new Date().getFullYear() -2&& \n    Number(r.mes) === Number(SelectMes.selectedOptionValue)\n  )?.total_matriculas ?? 0\n}}",
   "textAlign": "CENTER",
   "textColor": "#231F20",
   "topRow": 6,
   "truncateButtonColor": "{{appsmith.theme.colors.primaryColor}}",
   "type": "TEXT_WIDGET",
   "version": 1,
-  "widgetId": "o87g10f7vq",
-  "widgetName": "Text2CopyCopy3Copy1CopyCopy"
+  "widgetId": "dye6sbskai",
+  "widgetName": "Text2CopyCopy3Copy1Copy2Copy"
 }

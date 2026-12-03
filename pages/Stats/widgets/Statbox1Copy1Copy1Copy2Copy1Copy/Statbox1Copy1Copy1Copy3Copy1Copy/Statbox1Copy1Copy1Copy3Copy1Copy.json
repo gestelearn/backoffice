@@ -4,7 +4,7 @@
   "borderColor": "#E0DEDE",
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
   "borderWidth": "1",
-  "bottomRow": 13,
+  "bottomRow": 27,
   "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
   "children": [
     {
@@ -38,7 +38,7 @@
       "mobileTopRow": 0,
       "needsErrorInfo": false,
       "parentColumnSpace": 1,
-      "parentId": "wch53scfl7",
+      "parentId": "oiwbmpm3sa",
       "parentRowSpace": 1,
       "renderMode": "CANVAS",
       "responsiveBehavior": "fill",
@@ -46,8 +46,8 @@
       "topRow": 0,
       "type": "CANVAS_WIDGET",
       "version": 1,
-      "widgetId": "yf65tstfzf",
-      "widgetName": "Canvas1Copy1Copy1Copy4"
+      "widgetId": "k5zuig4t1y",
+      "widgetName": "Canvas1Copy1Copy1Copy3Copy1Copy"
     }
   ],
   "dynamicBindingPathList": [
@@ -65,7 +65,7 @@
   "isLoading": false,
   "isVisible": true,
   "key": "eqitz7mv7a",
-  "leftColumn": 21,
+  "leftColumn": 28,
   "maxDynamicHeight": 9000,
   "minDynamicHeight": 10,
   "mobileBottomRow": 42,
@@ -73,18 +73,18 @@
   "mobileRightColumn": 36,
   "mobileTopRow": 28,
   "needsErrorInfo": false,
-  "originalBottomRow": 13,
-  "originalTopRow": 0,
+  "originalBottomRow": 27,
+  "originalTopRow": 14,
   "parentColumnSpace": 30.140625,
-  "parentId": "hwo17kbkaz",
+  "parentId": "vwgmqrr2kz",
   "parentRowSpace": 10,
   "positioning": "fixed",
   "renderMode": "CANVAS",
   "responsiveBehavior": "fill",
-  "rightColumn": 39,
+  "rightColumn": 60,
   "shouldScrollContents": true,
-  "topRow": 0,
+  "topRow": 14,
   "type": "STATBOX_WIDGET",
-  "widgetId": "wch53scfl7",
-  "widgetName": "Statbox1Copy1Copy1Copy4"
+  "widgetId": "oiwbmpm3sa",
+  "widgetName": "Statbox1Copy1Copy1Copy3Copy1Copy"
 }

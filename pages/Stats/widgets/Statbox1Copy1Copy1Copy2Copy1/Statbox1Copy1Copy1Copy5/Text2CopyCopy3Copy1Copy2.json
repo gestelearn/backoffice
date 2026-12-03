@@ -1,7 +1,7 @@
 {
   "animateLoading": true,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-  "bottomRow": 5,
+  "bottomRow": 11,
   "dynamicBindingPathList": [
     {
       "key": "truncateButtonColor"
@@ -11,40 +11,43 @@
     },
     {
       "key": "borderRadius"
+    },
+    {
+      "key": "text"
     }
   ],
   "dynamicHeight": "AUTO_HEIGHT",
   "dynamicTriggerPathList": [],
   "fontFamily": "{{appsmith.theme.fontFamily.appFont}}",
-  "fontSize": "1.25rem",
+  "fontSize": "1.875rem",
   "fontStyle": "BOLD",
   "isLoading": false,
   "isVisible": true,
   "key": "6go2vj30de",
-  "leftColumn": 4,
+  "leftColumn": 7,
   "maxDynamicHeight": 9000,
   "minDynamicHeight": 4,
   "minWidth": 450,
-  "mobileBottomRow": 12,
+  "mobileBottomRow": 8,
   "mobileLeftColumn": 1,
   "mobileRightColumn": 37,
-  "mobileTopRow": 8,
+  "mobileTopRow": 4,
   "needsErrorInfo": false,
-  "originalBottomRow": 5,
-  "originalTopRow": 1,
+  "originalBottomRow": 11,
+  "originalTopRow": 6,
   "overflow": "NONE",
-  "parentId": "6rcvfstx16",
+  "parentId": "l5tmzgeyl7",
   "renderMode": "CANVAS",
   "responsiveBehavior": "fill",
-  "rightColumn": 58,
+  "rightColumn": 55,
   "shouldTruncate": false,
-  "text": "FUNDAE",
+  "text": "{{\n  (statsMensual.data ?? []).find(r => \n    Number(r.ejercicio) === new Date().getFullYear() -1&& \n    Number(r.mes) === Number(SelectMes.selectedOptionValue)\n  )?.total_matriculas ?? 0\n}}",
   "textAlign": "CENTER",
-  "textColor": "#eab308",
-  "topRow": 1,
+  "textColor": "#231F20",
+  "topRow": 6,
   "truncateButtonColor": "{{appsmith.theme.colors.primaryColor}}",
   "type": "TEXT_WIDGET",
   "version": 1,
-  "widgetId": "7k8u3rwwcs",
-  "widgetName": "Text3Copy1Copy1Copy3Copy"
+  "widgetId": "0g8tu31amh",
+  "widgetName": "Text2CopyCopy3Copy1Copy2"
 }

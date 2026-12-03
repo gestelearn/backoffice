@@ -1,0 +1,101 @@
+SELECT
+  cur.IdCurso,
+  cur.Nombre AS curso,
+  uc.FechaInicioCurso AS ultima_fecha_inicio,
+  uc.FechaFinCurso AS ultima_fecha_fin,
+  uc.Semanas,
+  ROUND(100 * can.canceladas / NULLIF(can.total, 0), 1) AS pct_canceladas,
+	  CASE
+    WHEN COALESCE(ROUND(100 * can.canceladas / NULLIF(can.total, 0), 1), 0) = 0 THEN 'Excelente'
+    WHEN ROUND(100 * can.canceladas / NULLIF(can.total, 0), 1) < 15 THEN 'Bien'
+    ELSE 'Peligro'
+  END AS calificacion,
+  ROUND(COALESCE(ui.facturacion, 0), 2) AS facturacion_ultima,
+  COALESCE(ui.alumnos, 0) AS alumnos_ultima,
+  COALESCE(inte.suscripciones_pendientes, 0) AS suscripciones_pendientes,
+  (SELECT TRIM(CONCAT(u.Nombre, ' ', u.Apellido1, ' ', COALESCE(u.Apellido2, '')))
+     FROM cogiti001.convocatorias c3
+     JOIN cogiti001.profesoresconvocatoria pc ON pc.IdConvocatoria = c3.IdConvocatoria
+     JOIN cogiti001.usuarios u ON u.IdUsuario = pc.IdUsuario
+    WHERE c3.IdCurso = cur.IdCurso
+      AND c3.Activo = 1
+      AND pc.EsPrincipal = 1
+    ORDER BY c3.FechaInicioCurso DESC
+    LIMIT 1) AS profesor,
+	  (SELECT u.Email
+     FROM cogiti001.convocatorias c4
+     JOIN cogiti001.profesoresconvocatoria pc ON pc.IdConvocatoria = c4.IdConvocatoria
+     JOIN cogiti001.usuarios u ON u.IdUsuario = pc.IdUsuario
+    WHERE c4.IdCurso = cur.IdCurso
+      AND c4.Activo = 1
+      AND pc.EsPrincipal = 1
+    ORDER BY c4.FechaInicioCurso DESC
+    LIMIT 1) AS profesor_email,
+  (SELECT c2.RequierePlanDeMejora
+     FROM cogiti001.convocatorias c2
+    WHERE c2.IdCurso = cur.IdCurso
+      AND c2.Activo = 1
+      AND c2.FechaInicioCurso <= CURDATE()
+    ORDER BY c2.FechaInicioCurso DESC
+    LIMIT 1) AS rpm,
+  CASE
+    WHEN CURDATE() BETWEEN uc.FechaInicioCurso AND uc.FechaFinCurso THEN 'Impartiendose'
+    WHEN uc.FechaInicioCurso > CURDATE() THEN 'Programado'
+    ELSE 'Programable'
+  END AS estado
+FROM cogiti001.cursos cur
+JOIN (
+     SELECT c.IdCurso, c.FechaInicioCurso, c.FechaFinCurso, c.Semanas
+     FROM cogiti001.convocatorias c
+     JOIN (
+          SELECT IdCurso, MAX(FechaInicioCurso) AS f
+          FROM cogiti001.convocatorias
+          WHERE Activo = 1
+          GROUP BY IdCurso
+        ) m ON m.IdCurso = c.IdCurso AND m.f = c.FechaInicioCurso
+     WHERE c.Activo = 1
+   ) uc ON uc.IdCurso = cur.IdCurso
+JOIN (
+     SELECT DISTINCT IdCurso
+     FROM cogiti001.convocatorias
+     WHERE Activo = 1
+       AND FechaInicioCurso BETWEEN DATE_SUB(CURDATE(), INTERVAL 1 YEAR) AND CURDATE()
+   ) rec ON rec.IdCurso = cur.IdCurso
+LEFT JOIN (
+     SELECT c.IdCurso,
+            SUM(CASE WHEN m.Precio > 0 THEN m.Precio ELSE 0 END) AS facturacion,
+            COUNT(m.IdMatricula) AS alumnos
+     FROM cogiti001.convocatorias c
+     JOIN (
+          SELECT IdCurso, MAX(FechaInicioCurso) AS f
+          FROM cogiti001.convocatorias
+          WHERE Activo = 1
+            AND FechaInicioCurso <= CURDATE()
+          GROUP BY IdCurso
+        ) m2 ON m2.IdCurso = c.IdCurso AND m2.f = c.FechaInicioCurso
+     LEFT JOIN cogiti001.matriculas m
+            ON m.IdConvocatoria = c.IdConvocatoria
+           AND m.Baja = 0
+     WHERE c.Activo = 1
+     GROUP BY c.IdCurso
+   ) ui ON ui.IdCurso = cur.IdCurso
+LEFT JOIN (
+     SELECT IdCurso,
+            COUNT(*) AS total,
+            SUM(CASE WHEN SuspendidaPorMinimos = 1 THEN 1 ELSE 0 END) AS canceladas
+     FROM cogiti001.convocatorias
+     WHERE FechaInicioCurso > '2013-12-31'
+     GROUP BY IdCurso
+   ) can ON can.IdCurso = cur.IdCurso
+LEFT JOIN (
+     SELECT Interes AS IdCurso,
+            SUM(CASE WHEN COALESCE(UltimoEnviado,'') = '' THEN 1 ELSE 0 END) AS suscripciones_pendientes
+     FROM cogiti001.interesados
+     GROUP BY Interes
+   ) inte ON inte.IdCurso = cur.IdCurso
+WHERE cur.Activo = 1
+  AND cur.RecusadoProfesor = 0
+  AND cur.EsGratuito = 0
+  AND cur.PrecioHora > 0
+HAVING COALESCE(rpm, 0) = 0
+ORDER BY estado, uc.FechaInicioCurso DESC;
